@@ -141,6 +141,7 @@ const APPS = [
   {
     id: 'mently',
     name: 'Mently',
+    origem: 'Inspirado em “mente”, do latim mens.',
     tagline: 'Saude & bem-estar',
     description: 'Analises laboratoriais, nutricao, sono, exercicio e peso. O teu painel de saude pessoal.',
     url: 'https://mently.bynuno.com',
@@ -153,6 +154,7 @@ const APPS = [
   {
     id: 'cashly',
     name: 'Tamias',
+    origem: 'Do grego tamías, o tesoureiro: quem guardava o dinheiro e prestava contas dele.',
     tagline: 'Gestao financeira',
     description: 'Contas bancarias, facturas, orcamentos, fluxo de caixa e resultados. Controlo financeiro completo.',
     url: 'https://tamias.bynuno.com',
@@ -165,6 +167,7 @@ const APPS = [
   {
     id: 'pim',
     name: 'PIM',
+    origem: 'Sigla de Product Information Management: gestão da informação de produtos.',
     tagline: 'Gestao de produtos',
     description: 'Catalogo de produtos, vendas, analise de margens e integracao com o Vinted.',
     url: 'https://pim.bynuno.com',
@@ -177,6 +180,7 @@ const APPS = [
   {
     id: 'mediavault',
     name: 'MediaVault',
+    origem: 'Do inglês media e vault (cofre): onde se guardam os filmes e as séries.',
     tagline: 'Colecao de filmes & series',
     description: 'Regista a tua colecao de DVDs e series gravadas. Acompanha episodios vistos, legendas e suporte fisico.',
     url: 'https://mediavault.bynuno.com',
@@ -189,6 +193,7 @@ const APPS = [
   {
     id: 'lego',
     name: 'LEGO MOC',
+    origem: 'LEGO vem do dinamarquês leg godt, “brinca bem”. MOC é My Own Creation, uma criação própria.',
     tagline: 'Maquetes de monumentos',
     description: 'Regista projetos LEGO MOC de monumentos portugueses. Fotos de referencia, evolucao da construcao, paleta de cores e sugestoes com IA.',
     url: 'https://lego.bynuno.com',
@@ -201,6 +206,7 @@ const APPS = [
   {
     id: 'cvbuilder',
     name: 'CV Builder',
+    origem: 'CV é curriculum vitae, latim para “percurso da vida”. Builder é quem constrói.',
     tagline: 'Formacao & timeline',
     description: 'Carrega diplomas e certificados. A IA extrai os dados automaticamente e organiza a tua formacao numa timeline visual.',
     url: 'https://cvbuilder.bynuno.com',
@@ -213,6 +219,7 @@ const APPS = [
   {
     id: 'notes',
     name: 'Notes',
+    origem: 'Do latim nota, sinal ou marca: o que se assinala para não esquecer.',
     tagline: 'Notas pessoais',
     description: 'Notas por temas, editor Markdown, lembretes com notificacoes e digitalizacao de notas manuscritas com IA.',
     url: 'https://notes.bynuno.com',
@@ -225,6 +232,7 @@ const APPS = [
   {
     id: 'agenda',
     name: 'Agenda',
+    origem: 'Do latim agenda, “as coisas que há a fazer”.',
     tagline: 'Calendario pessoal',
     description: 'Vista mensal ao estilo Outlook, localizacoes coloridas por cidade e eventos correntes.',
     url: 'https://agenda.bynuno.com',
@@ -237,6 +245,7 @@ const APPS = [
   {
     id: 'collections',
     name: 'Collections',
+    origem: 'Do latim collectio, o ato de reunir.',
     tagline: 'Colecoes pessoais',
     description: 'Organiza as tuas colecoes â€” livros, discos, jogos, ou qualquer outra coisa. Itens, notas e imagens num so lugar.',
     url: 'https://collections.bynuno.com',
@@ -249,6 +258,7 @@ const APPS = [
   {
     id: 'condo',
     name: 'Condo',
+    origem: 'De condomínio, do latim con (com) e dominium (propriedade): o que é de vários.',
     tagline: 'Gestao do condominio',
     description: 'Documentos, quotas, despesas e comunicacoes do condominio. Tudo organizado e acessivel.',
     url: 'https://condo.bynuno.com',
@@ -290,8 +300,13 @@ function AppCard({ app, index }) {
       <div className={`w-11 h-11 rounded-xl flex items-center justify-center text-2xl mb-4 select-none bg-gradient-to-br ${app.gradient}`}>
         {app.emoji}
       </div>
-      <div className="mb-1 flex items-baseline gap-2">
-        <h2 className="text-lg font-semibold text-ink">{app.name}</h2>
+      <div className="relative mb-1 flex items-baseline gap-2">
+        <h2 className="peer text-lg font-semibold text-ink">{app.name}</h2>
+        {app.origem && (
+          <p role="tooltip" className="pointer-events-none invisible peer-hover:visible absolute inset-x-0 top-full z-20 mt-1 rounded-lg border border-line bg-surface p-3 text-[13px] leading-snug text-ink shadow-md">
+            {app.origem}
+          </p>
+        )}
       </div>
       <p className="text-xs font-medium text-muted uppercase tracking-widest mb-3">{app.tagline}</p>
       <p className="text-sm text-muted leading-relaxed flex-1">{app.description}</p>
