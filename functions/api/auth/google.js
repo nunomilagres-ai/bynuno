@@ -1,10 +1,11 @@
 // Inicia o fluxo OAuth com Google
 import { generateId } from '../../_auth.js';
+import { destinoSeguro } from '../../_destino.js';
 
 export async function onRequestGet({ request, env }) {
   const url    = new URL(request.url);
   const appUrl = env.APP_URL || url.origin;
-  const next   = url.searchParams.get('next') || '';
+  const next   = destinoSeguro(url.searchParams.get('next'), appUrl);
 
   if (!env.GOOGLE_CLIENT_ID)
     return Response.json({ error: 'GOOGLE_CLIENT_ID não configurado' }, { status: 500 });

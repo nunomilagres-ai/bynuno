@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext';
+import { destinoSeguro } from '../../functions/_destino.js';
 
 const ERROR_MESSAGES = {
   acesso_negado:   'Acesso negado. Esta aplicação é de uso privado.',
@@ -17,7 +18,7 @@ export default function Login() {
 
   const params = new URLSearchParams(window.location.search);
   const error  = params.get('error');
-  const next   = params.get('next') || params.get('redirect') || '';
+  const next   = destinoSeguro(params.get('next') || params.get('redirect'), window.location.origin) || '';
 
   useEffect(() => {
     if (!loading && user) {

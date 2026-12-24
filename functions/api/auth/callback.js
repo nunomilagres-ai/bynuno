@@ -1,5 +1,6 @@
 // Callback OAuth — cria sessão e redireciona para a app (ou next URL)
 import { generateId, sessionCookie } from '../../_auth.js';
+import { destinoSeguro } from '../../_destino.js';
 
 function getCookie(request, name) {
   const cookieHeader = request.headers.get('Cookie') || '';
@@ -26,8 +27,11 @@ export async function onRequestGet({ request, env }) {
     return Response.redirect(`${appUrl}/login?error=sem_codigo`, 302);
 
   // Destino após login (sub-app ou hub)
-  const nextEncoded = getCookie(request, 'oauth_next');
-  const nextUrl     = nextEncoded ? decodeURIComponent(nextEncoded) : appUrl;
+  // Volta a validar aqui: o cookie pode não ter sido escrito por nós.
+  let pedido = '';
+  try { pedido = decodeURIComponent(getCookie(request, 'oauth_next') || ''); }
+  catch { /* cookie estragado: fica no Hub */ }
+  const nextUrl = destinoSeguro(pedido, appUrl) || appUrl;
 
   // Trocar code por token
   let tokenData;
