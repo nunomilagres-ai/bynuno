@@ -152,10 +152,10 @@ const APPS = [
   },
   {
     id: 'cashly',
-    name: 'Cashly',
+    name: 'Tamias',
     tagline: 'Gestao financeira',
     description: 'Contas bancarias, facturas, orcamentos, fluxo de caixa e resultados. Controlo financeiro completo.',
-    url: 'https://cashly.bynuno.com',
+    url: 'https://tamias.bynuno.com',
     emoji: 'ðŸ’°',
     gradient: 'from-amber-500/20 to-orange-600/20',
     glow: 'shadow-amber-500/10',
