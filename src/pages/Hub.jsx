@@ -1,4 +1,4 @@
-// â”€â”€â”€ bynuno Hub â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── bynuno Hub ───────────────────────────────────────────────────────────────
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext';
@@ -17,7 +17,7 @@ const BYNUNO_NOTES = [
   {
     version: '1.6',
     date: '2026-06-16',
-    title: 'Notes â€” calendario, recorrencia e dashboard',
+    title: 'Notes — calendario, recorrencia e dashboard',
     items: [
       'Calendario mensal com pontos por dia (notas e lembretes)',
       'Tarefas recorrentes: diaria, semanal, mensal e anual',
@@ -31,7 +31,7 @@ const BYNUNO_NOTES = [
   {
     version: '1.5',
     date: '2026-06-15',
-    title: 'Notes â€” notas pessoais com IA',
+    title: 'Notes — notas pessoais com IA',
     items: [
       'Nova app notes.bynuno.com para notas pessoais organizadas por temas',
       'Temas personalizados com emoji e cor',
@@ -55,7 +55,7 @@ const BYNUNO_NOTES = [
   {
     version: '1.3',
     date: '2026-03-26',
-    title: 'Mently â€” login e horoscopo',
+    title: 'Mently — login e horoscopo',
     items: [
       'Corrigido loop de login no Mently',
       'Autenticacao do Mently delegada ao byNuno Hub',
@@ -141,10 +141,11 @@ const APPS = [
   {
     id: 'mently',
     name: 'Mently',
+    origem: 'Inspirado em “mente”, do latim mens.',
     tagline: 'Saude & bem-estar',
     description: 'Analises laboratoriais, nutricao, sono, exercicio e peso. O teu painel de saude pessoal.',
     url: 'https://mently.bynuno.com',
-    emoji: 'ðŸ©º',
+    emoji: '🩺',
     gradient: 'from-emerald-500/20 to-teal-600/20',
     glow: 'shadow-emerald-500/10',
     badge: 'Disponivel',
@@ -153,10 +154,11 @@ const APPS = [
   {
     id: 'cashly',
     name: 'Tamias',
+    origem: 'Do grego tamías, o tesoureiro: quem guardava o dinheiro e prestava contas dele.',
     tagline: 'Gestao financeira',
     description: 'Contas bancarias, facturas, orcamentos, fluxo de caixa e resultados. Controlo financeiro completo.',
     url: 'https://tamias.bynuno.com',
-    emoji: 'ðŸ’°',
+    emoji: '💰',
     gradient: 'from-amber-500/20 to-orange-600/20',
     glow: 'shadow-amber-500/10',
     badge: 'Disponivel',
@@ -165,10 +167,11 @@ const APPS = [
   {
     id: 'pim',
     name: 'PIM',
+    origem: 'Sigla de Product Information Management: gestão da informação de produtos.',
     tagline: 'Gestao de produtos',
     description: 'Catalogo de produtos, vendas, analise de margens e integracao com o Vinted.',
     url: 'https://pim.bynuno.com',
-    emoji: 'ðŸ“¦',
+    emoji: '📦',
     gradient: 'from-violet-500/20 to-purple-600/20',
     glow: 'shadow-violet-500/10',
     badge: 'Disponivel',
@@ -177,10 +180,11 @@ const APPS = [
   {
     id: 'mediavault',
     name: 'MediaVault',
+    origem: 'Do inglês media e vault (cofre): onde se guardam os filmes e as séries.',
     tagline: 'Colecao de filmes & series',
     description: 'Regista a tua colecao de DVDs e series gravadas. Acompanha episodios vistos, legendas e suporte fisico.',
     url: 'https://mediavault.bynuno.com',
-    emoji: 'ðŸŽ¬',
+    emoji: '🎬',
     gradient: 'from-blue-500/20 to-indigo-600/20',
     glow: 'shadow-blue-500/10',
     badge: 'Disponivel',
@@ -189,10 +193,11 @@ const APPS = [
   {
     id: 'lego',
     name: 'LEGO MOC',
+    origem: 'LEGO vem do dinamarquês leg godt, “brinca bem”. MOC é My Own Creation, uma criação própria.',
     tagline: 'Maquetes de monumentos',
     description: 'Regista projetos LEGO MOC de monumentos portugueses. Fotos de referencia, evolucao da construcao, paleta de cores e sugestoes com IA.',
     url: 'https://lego.bynuno.com',
-    emoji: 'ðŸ§±',
+    emoji: '🧱',
     gradient: 'from-amber-500/20 to-yellow-600/20',
     glow: 'shadow-amber-500/10',
     badge: 'Disponivel',
@@ -201,10 +206,11 @@ const APPS = [
   {
     id: 'cvbuilder',
     name: 'CV Builder',
+    origem: 'CV é curriculum vitae, latim para “percurso da vida”. Builder é quem constrói.',
     tagline: 'Formacao & timeline',
     description: 'Carrega diplomas e certificados. A IA extrai os dados automaticamente e organiza a tua formacao numa timeline visual.',
     url: 'https://cvbuilder.bynuno.com',
-    emoji: 'ðŸ“‹',
+    emoji: '📋',
     gradient: 'from-indigo-500/20 to-violet-600/20',
     glow: 'shadow-indigo-500/10',
     badge: 'Disponivel',
@@ -213,10 +219,11 @@ const APPS = [
   {
     id: 'notes',
     name: 'Notes',
+    origem: 'Do latim nota, sinal ou marca: o que se assinala para não esquecer.',
     tagline: 'Notas pessoais',
     description: 'Notas por temas, editor Markdown, lembretes com notificacoes e digitalizacao de notas manuscritas com IA.',
     url: 'https://notes.bynuno.com',
-    emoji: 'ðŸ—’ï¸',
+    emoji: '🗒️',
     gradient: 'from-amber-500/20 to-orange-600/20',
     glow: 'shadow-amber-500/10',
     badge: 'Disponivel',
@@ -225,10 +232,11 @@ const APPS = [
   {
     id: 'agenda',
     name: 'Agenda',
+    origem: 'Do latim agenda, “as coisas que há a fazer”.',
     tagline: 'Calendario pessoal',
     description: 'Vista mensal ao estilo Outlook, localizacoes coloridas por cidade e eventos correntes.',
     url: 'https://agenda.bynuno.com',
-    emoji: 'ðŸ—“ï¸',
+    emoji: '🗓️',
     gradient: 'from-blue-500/20 to-cyan-600/20',
     glow: 'shadow-blue-500/10',
     badge: 'Disponivel',
@@ -237,10 +245,11 @@ const APPS = [
   {
     id: 'collections',
     name: 'Collections',
+    origem: 'Do latim collectio, o ato de reunir.',
     tagline: 'Colecoes pessoais',
-    description: 'Organiza as tuas colecoes â€” livros, discos, jogos, ou qualquer outra coisa. Itens, notas e imagens num so lugar.',
+    description: 'Organiza as tuas colecoes — livros, discos, jogos, ou qualquer outra coisa. Itens, notas e imagens num so lugar.',
     url: 'https://collections.bynuno.com',
-    emoji: 'ðŸ—‚ï¸',
+    emoji: '🗂️',
     gradient: 'from-rose-500/20 to-pink-600/20',
     glow: 'shadow-rose-500/10',
     badge: 'Disponivel',
@@ -249,10 +258,11 @@ const APPS = [
   {
     id: 'condo',
     name: 'Condo',
+    origem: 'De condomínio, do latim con (com) e dominium (propriedade): o que é de vários.',
     tagline: 'Gestao do condominio',
     description: 'Documentos, quotas, despesas e comunicacoes do condominio. Tudo organizado e acessivel.',
     url: 'https://condo.bynuno.com',
-    emoji: 'ðŸ¢',
+    emoji: '🏢',
     gradient: 'from-slate-500/20 to-zinc-600/20',
     glow: 'shadow-slate-500/10',
     badge: 'Disponivel',
@@ -264,7 +274,7 @@ const APPS = [
     tagline: 'Proxima app',
     description: 'Novas ferramentas pessoais a caminho. Feitas com cuidado, para uso diario.',
     url: null,
-    emoji: 'âœ¦',
+    emoji: '✦',
     gradient: 'from-slate-700/20 to-slate-600/20',
     glow: '',
     badge: 'Em breve',
@@ -290,8 +300,13 @@ function AppCard({ app, index }) {
       <div className={`w-11 h-11 rounded-xl flex items-center justify-center text-2xl mb-4 select-none bg-gradient-to-br ${app.gradient}`}>
         {app.emoji}
       </div>
-      <div className="mb-1 flex items-baseline gap-2">
-        <h2 className="text-lg font-semibold text-ink">{app.name}</h2>
+      <div className="relative mb-1 flex items-baseline gap-2">
+        <h2 className="peer text-lg font-semibold text-ink">{app.name}</h2>
+        {app.origem && (
+          <p role="tooltip" className="pointer-events-none invisible peer-hover:visible absolute inset-x-0 top-full z-20 mt-1 rounded-lg border border-line bg-surface p-3 text-[13px] leading-snug text-ink shadow-md">
+            {app.origem}
+          </p>
+        )}
       </div>
       <p className="text-xs font-medium text-muted uppercase tracking-widest mb-3">{app.tagline}</p>
       <p className="text-sm text-muted leading-relaxed flex-1">{app.description}</p>
@@ -372,9 +387,9 @@ export default function Hub() {
             onClick={() => setDonateOpen(true)}
             className="mb-4 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-line text-faint text-xs hover:text-muted hover:border-accent-line transition-all"
           >
-            <span>ðŸ’œ</span> Apoiar o projeto
+            <span>💜</span> Apoiar o projeto
           </button>
-          <p className="text-faint text-xs">feito com â™¥ por nuno</p>
+          <p className="text-faint text-xs">feito com ♥ por nuno</p>
         </footer>
       </div>
       <DonateModal open={donateOpen} onClose={() => setDonateOpen(false)} />
